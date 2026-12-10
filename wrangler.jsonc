@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "saved-posts-hub",
+  "name": "saved-organizer",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -12,8 +12,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "saved-posts-hub",
-      // Replace with the id printed by: npx wrangler d1 create saved-posts-hub
+      "database_name": "saved-organizer",
+      // Replace with the id printed by: npx wrangler d1 create saved-organizer
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

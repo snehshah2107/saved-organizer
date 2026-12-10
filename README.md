@@ -33,8 +33,8 @@ You need: a free [Cloudflare account](https://dash.cloudflare.com/sign-up), an [
 ### 1. Get the code and install
 
 ```bash
-git clone https://github.com/<you>/saved-posts-hub.git
-cd saved-posts-hub
+git clone https://github.com/snehshah2107/saved-organizer.git
+cd saved-organizer
 npm install
 npx wrangler login          # opens a browser to sign in to Cloudflare
 ```
@@ -42,7 +42,7 @@ npx wrangler login          # opens a browser to sign in to Cloudflare
 ### 2. Create the database
 
 ```bash
-npx wrangler d1 create saved-posts-hub
+npx wrangler d1 create saved-organizer
 ```
 
 Copy the `database_id` it prints into `wrangler.jsonc` (replace the `00000000-…` placeholder), then create the tables:
@@ -67,9 +67,9 @@ npx wrangler secret put ANTHROPIC_API_KEY  # paste your key from console.anthrop
 npm run deploy
 ```
 
-Wrangler prints your URL, for example `https://saved-posts-hub.<your-subdomain>.workers.dev`.
+Wrangler prints your URL, for example `https://saved-organizer.<your-subdomain>.workers.dev`.
 
-> **Auto-deploy from GitHub (optional):** in the Cloudflare dashboard, go to **Workers & Pages → saved-posts-hub → Settings → Build** and connect this repo. Every push to `main` then deploys automatically. Secrets and the database stay as you set them.
+> **Auto-deploy from GitHub (optional):** in the Cloudflare dashboard, go to **Workers & Pages → saved-organizer → Settings → Build** and connect this repo. Every push to `main` then deploys automatically. Secrets and the database stay as you set them.
 
 ### 5. Add the app to your iPhone home screen
 
