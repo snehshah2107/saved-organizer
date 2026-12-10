@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Saved</title>
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Saved" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Sign-in -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <img src="/icons/icon-192.png" alt="" class="login-logo" />
+      <h1>Saved</h1>
+      <p>Your saved posts from everywhere, in one place.</p>
+      <form id="login-form">
+        <input id="login-token" type="password" placeholder="App token" autocomplete="current-password" required />
+        <button type="submit" class="btn primary">Sign in</button>
+        <p id="login-error" class="form-error" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <main id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 id="heading">Saved</h1>
+        <div class="topbar-actions">
+          <button id="btn-settings" class="icon-btn" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+          <button id="btn-add" class="icon-btn accent" aria-label="Add link">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search titles, notes, tags…" autocomplete="off" />
+      </div>
+      <nav id="chips" class="chips" aria-label="Categories"></nav>
+    </header>
+
+    <ul id="list" class="list"></ul>
+    <div id="empty" class="empty" hidden></div>
+    <button id="load-more" class="btn ghost load-more" hidden>Load more</button>
+  </main>
+
+  <!-- Bottom sheet (shared by all dialogs) -->
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-grabber"></div>
+    <div id="sheet-body"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
